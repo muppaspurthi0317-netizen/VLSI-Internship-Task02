@@ -1,0 +1,40 @@
+# Validation Report – Digital Controller
+
+## 1. Project Details
+- Module: Digital Controller
+- Design: Verilog HDL
+- Simulator: Icarus Verilog
+
+## 2. Normal Validation Results
+- Total binary test cases: 16
+- Passed: 16
+- Failed: 0
+- Result: PASS
+
+All 16 combinations of the four binary inputs were tested.
+
+## 3. Additional Diagnostic Tests
+
+| Test | Scenario | Observed Output |
+|---|---|---|
+| 17 | Unknown input (X) | X |
+| 18 | Unknown input with reset active | 0 |
+| 19 | High-impedance input (Z) | X |
+
+These tests demonstrate simulation behavior for unknown and high-impedance logic values. They are diagnostic checks, not normal binary PASS cases.
+
+## 4. Boolean Logic
+`output_y = (~reset) & enable & input_a & input_b`
+
+Reset is active-high and forces the output to 0.
+
+## 5. Evidence Files
+- `evidence/all_16_test_cases.png`
+- `evidence/simulation_output.png`
+- `evidence/extended_validation.png`
+- `evidence/final_validation.png`
+
+## 6. Conclusion
+The digital controller was implemented and simulated successfully. All 16 normal binary test cases passed. Three additional diagnostic checks were executed successfully.
+
+**Final normal validation: 16 passed, 0 failed.**
